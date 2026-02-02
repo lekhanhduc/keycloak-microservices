@@ -1,0 +1,10 @@
+server:
+  servlet:
+    context-path: /profile
+
+spring:
+  application:
+    name: USER-SERVICE
+
+  profiles:
+    active: ${SPRING_PROFILE_ACTIVES:dev}

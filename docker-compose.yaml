@@ -1,0 +1,147 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.2.4
+    container_name: keycloak
+    command: ["start-dev"]
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+      - KC_DB=postgres
+      - KC_DB_URL=jdbc:postgresql://postgres:5432/keycloak_db
+      - KC_DB_USERNAME=123456
+      - KC_DB_PASSWORD=123456
+      - KC_HOSTNAME=localhost
+      - KC_HTTP_PORT=8080
+      - KC_LOG_LEVEL=INFO
+    ports:
+      - "8765:8080"
+    depends_on:
+      - postgres
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+    networks:
+      - app_network
+
+  postgres:
+    image: postgres:latest
+    container_name: postgres
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_DB=keycloak_db
+      - POSTGRES_USER=123456
+      - POSTGRES_PASSWORD=123456
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app_network
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.5
+    container_name: kafka
+    hostname: kafka
+    ports:
+      - "9092:9092"
+      - "9094:9094"
+    environment:
+      - KAFKA_NODE_ID=1
+      - KAFKA_PROCESS_ROLES=broker,controller
+      - KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka:9093
+      - KAFKA_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093,PLAINTEXT_HOST://:9094
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:9094
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      - KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_LOG_DIRS=/var/lib/kafka/data
+      - CLUSTER_ID=MkU3OEVBNTcwNTJENDM2Qk
+      - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
+      - KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1
+      - KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1
+      - KAFKA_NUM_PARTITIONS=3
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    networks:
+      - app_network
+
+  mongodb:
+    image: bitnamilegacy/mongodb:8.0.5
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGODB_ROOT_USER=root
+      - MONGODB_ROOT_PASSWORD=123456
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - app_network
+
+  mysql:
+    image: mysql:latest
+    container_name: mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=123456
+      - MYSQL_DATABASE=authentication_service
+    ports:
+      - "3307:3306"
+    networks:
+      - app_network
+
+  eureka:
+    image: khanhduc/eureka-server:5.0.0
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_PROFILE_ACTIVES=prod
+      - EUREKA_SERVER_HOSTNAME=eureka-server
+    networks:
+      - app_network
+
+  config-server:
+    image: khanhduc/config-server:5.0.0
+    container_name: config-server
+    ports:
+      - "8888:8888"
+    environment:
+      - SPRING_PROFILE_ACTIVES=prod
+    networks:
+      - app_network
+
+  authentication-service:
+    image: khanhduc/authentication-service:5.0.0
+    container_name: authentication-service
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILE_ACTIVES=prod
+    networks:
+      - app_network
+
+  api-gateway:
+    image: khanhduc/api-gateway:5.0.0
+    container_name: api-gateway
+    ports:
+      - "9191:9191"
+    environment:
+      - SPRING_PROFILE_ACTIVES=prod
+    networks:
+      - app_network
+
+  profile-service:
+    image: khanhduc/profile-service:5.0.0
+    container_name: profile-service
+    ports:
+      - "8882:8882"
+    environment:
+      - SPRING_PROFILE_ACTIVES=prod
+    networks:
+      - app_network
+
+volumes:
+  kafka_data:
+  mongodb_data:
+  keycloak_data:
+  postgres_data:
+
+networks:
+  app_network:

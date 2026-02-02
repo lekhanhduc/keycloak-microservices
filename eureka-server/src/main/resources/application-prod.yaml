@@ -1,0 +1,6 @@
+eureka:
+  client:
+    register-with-eureka: false
+    fetchRegistry: false
+    serviceUrl:
+      defaultZone: http://${EUREKA_SERVER_HOSTNAME:eureka-server}/eureka/

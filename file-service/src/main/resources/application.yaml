@@ -1,0 +1,22 @@
+server:
+  servlet:
+    context-path: /file
+
+spring:
+  application:
+    name: FILE-SERVICE
+  config:
+    import: optional:configserver:http://localhost:8888
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 60MB
+
+aws:
+  s3:
+    region: ${AWS_REGION}
+    bucket-name: ${AWS_BUCKET_NAME}
+    max-file-size: 314572800
+    access-key: ${AWS_ACCESS_KEY}
+    secret-key: ${AWS_SECRET_KEY}

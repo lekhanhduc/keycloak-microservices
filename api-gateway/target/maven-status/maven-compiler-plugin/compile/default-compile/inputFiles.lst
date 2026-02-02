@@ -1,0 +1,5 @@
+D:\SpringbootFullSeries\7. Courses\Microservices\api-gateway\src\main\java\vn\khanhduc\apigateway\ApiGatewayApplication.java
+D:\SpringbootFullSeries\7. Courses\Microservices\api-gateway\src\main\java\vn\khanhduc\apigateway\configuration\CorsGlobalConfiguration.java
+D:\SpringbootFullSeries\7. Courses\Microservices\api-gateway\src\main\java\vn\khanhduc\apigateway\configuration\GatewayRouterConfiguration.java
+D:\SpringbootFullSeries\7. Courses\Microservices\api-gateway\src\main\java\vn\khanhduc\apigateway\configuration\JwtServerAuthenticationEntryPoint.java
+D:\SpringbootFullSeries\7. Courses\Microservices\api-gateway\src\main\java\vn\khanhduc\apigateway\configuration\SecurityConfiguration.java

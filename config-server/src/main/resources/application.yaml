@@ -1,0 +1,18 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+
+  cloud:
+    config:
+      server:
+        git:
+          username: lekhanhduc
+          clone-on-start: true
+          default-label: main
+          uri: https://github.com/lekhanhduc/config-server
+
+  profiles:
+    active: ${SPRING_PROFILE_ACTIVES:dev}

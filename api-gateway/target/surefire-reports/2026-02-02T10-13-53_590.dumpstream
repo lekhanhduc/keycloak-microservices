@@ -1,0 +1,5 @@
+# Created at 2026-02-02T10:13:53.766
+Boot Manifest-JAR contains absolute paths in classpath 'D:\SpringbootFullSeries\7. Courses\Microservices\api-gateway\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+

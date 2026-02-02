@@ -1,0 +1,18 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /product
+
+spring:
+  application:
+    name: PRODUCT-SERVICE
+  data:
+    mongodb:
+      uri: mongodb://root:123456@localhost:27017/product_service?authSource=admin
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/

@@ -1,0 +1,16 @@
+server:
+  port: 9191
+
+spring:
+  application:
+    name: api-gateway
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          #          jwk-set-uri: http://localhost:8765/realms/authentication-service/protocol/openid-connect/certs
+          issuer-uri: http://localhost:8765/realms/identity-service
